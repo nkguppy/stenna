@@ -1,0 +1,9 @@
+node_modules/
+ext/models/
+ext/vendor/
+ext/*.js
+dist/
+test/out/
+HANDOFF.md
+test/*.wav
+test/*.aiff

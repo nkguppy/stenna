@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {Segmenter, FRAME, RATE} from '../src/segmenter.js'; import {clean, isEcho} from '../src/clean.js';
+const f = a => Float32Array.from({length: FRAME}, (_, i) => a * Math.sin(i / 5)); const run = (s, a, sec) => { for (let i = 0; i < sec * RATE / FRAME; i++) s.push(f(a)); };
+test('two phrases split by a pause', () => { const o = [], s = new Segmenter(x => o.push(x)); run(s, 0, 1); run(s, .1, 2); run(s, 0, 1); run(s, .1, 2); run(s, 0, 1); assert.equal(o.length, 2); assert.ok(Math.abs(o[1].start - 3.65) < .3); });
+test('silence gives nothing', () => { const o = [], s = new Segmenter(x => o.push(x)); run(s, .0005, 20); s.flush(); assert.equal(o.length, 0); });
+test('non-stop speech is cut and none is lost', () => { const o = [], s = new Segmenter(x => o.push(x)); run(s, .1, 40); s.flush(); const t = o.reduce((n, x) => n + x.audio.length / RATE, 0); assert.ok(o.length >= 3 && t > 39.5, `${o.length} ${t}`); });
+test('stopping keeps the last words', () => { const o = [], s = new Segmenter(x => o.push(x)); run(s, .1, 1); s.flush(); assert.equal(o.length, 1); });
+test('sound labels and stock phrases go, short real answers stay', () => { assert.equal(clean('[MUSIC]', 3), ''); assert.equal(clean('Thank you.', .8), ''); assert.equal(clean('Yes.', .8), 'Yes.'); });
+test('echo is caught', () => assert.ok(isEcho({start: .2, end: 5, text: 'should move the review to the fourteenth'}, {start: 0, end: 5, text: 'We should move the review to the fourteenth'})));
+test('a reply that repeats the question is kept', () => assert.ok(!isEcho({start: 2.2, end: 4.5, text: 'Yes, we can ship it by Friday'}, {start: 0, end: 2.6, text: 'Can we ship it by Friday?'})));
+test('quiet callers are heard', () => { const o = [], s = new Segmenter(x => o.push(x), {gate: .0015}); run(s, 0, 1); run(s, .004, 3); run(s, 0, 1); assert.equal(o.length, 1); });

@@ -1,0 +1,25 @@
+{
+  "name": "stenna",
+  "version": "0.2.0",
+  "description": "",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "model": "node get-model.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@huggingface/transformers": "^4.3.2",
+    "docx": "^9.20.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}

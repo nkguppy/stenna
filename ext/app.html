@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Stenna</title><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script></head>
+<body data-view="home">
+<p id="warn" class="warn" role="alert"></p>
+<p id="nosound" class="warn" role="alert" hidden>No sound from the call yet. If someone is talking, stop and check that system audio is turned on.</p>
+
+<main class="home">
+  <h1>Stenna</h1>
+  <div class="begin">
+    <div class="row"><input id="newtitle" aria-label="Meeting title" placeholder="Name this meeting" autocomplete="off" autofocus><button id="go" class="main">Start</button></div>
+    <p class="hint">Stenna writes down what is said on your call. Your browser will ask what to share: choose <b>Entire Screen</b> and turn on <b>system audio</b>. Stenna uses only the sound and never records your screen.</p>
+    <p class="hint"><button id="tell" class="link">Copy a message to let the others know</button></p>
+    <p class="say hint" role="status"></p>
+  </div>
+  <section aria-label="Past meetings">
+    <label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="find" type="search" aria-label="Search meetings" placeholder="Search meetings"></label>
+    <div id="list"></div><p id="none"></p>
+  </section>
+</main>
+
+<main class="meeting">
+  <header>
+    <button id="back" class="icon" aria-label="All meetings" title="All meetings"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <canvas id="trace" aria-hidden="true"></canvas>
+    <time id="clock"></time>
+    <button id="stop" class="main" hidden>Stop</button>
+    <button id="more" class="icon" popovertarget="menu" aria-label="More" title="More"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+    <div id="menu" popover><button id="word">Save as Word</button><button id="copy">Copy transcript</button><button id="del">Delete meeting</button></div>
+  </header>
+  <article>
+    <textarea id="title" rows="1" aria-label="Meeting title" placeholder="Untitled meeting"></textarea>
+    <p id="date"></p>
+    <section id="sum" hidden>
+      <div class="sechead"><h2>Summary</h2><button id="edit" class="link">Edit</button><button id="again" class="link" hidden>Copy again for ChatGPT</button></div>
+      <div class="ask"><button id="ask" class="main">Summarise in ChatGPT</button><p class="hint">Copies this meeting for you to paste. It goes to OpenAI when you do.</p></div>
+      <div id="summaryView"></div>
+      <textarea id="summary" aria-label="Summary" placeholder="Paste ChatGPT's answer here"></textarea>
+    </section>
+    <section><h2 id="noteshead">Notes</h2><textarea id="notes" aria-labelledby="noteshead" placeholder="Write anything you want to remember"></textarea></section>
+  </article>
+  <aside aria-label="Transcript"><div class="sechead"><h2>Transcript</h2><p class="say" role="status"></p></div><p id="quiet" hidden></p><div id="lines" tabindex="0"></div></aside>
+</main>
+<p id="toast" role="status"></p>
+</body></html>
